@@ -11,31 +11,31 @@ Lo siguiente es darle permisos para el usuario: chmod 755 /usr/bin/sfc.py
 
 Crear el fichero sfc.service con un editor de texto (joe, vim o el que mas os guste) con el siguiente contenido:
 
-[Unit]
+`[Unit]`
 
-Description=sfc is a script controller for sofar me3000
-After=network-online.target
+`Description=sfc is a script controller for sofar me3000`
+`After=network-online.target`
 
-[Service]
+`[Service]`
 
-User=sfc
+`User=sfc`
 
-ExecStart=/usr/bin/sfc.py -c /etc/sfc.ini
+`ExecStart=/usr/bin/sfc.py -c /etc/sfc.ini`
 
-ExecReload=/bin/kill -HUP /usr/bin/sfc.py
+`ExecReload=/bin/kill -HUP /usr/bin/sfc.py`
 
-KillMode=process
+`KillMode=process`
 
-Restart=always
+`Restart=always`
 
-RestartSec=5s
+`RestartSec=5s`
 
 
-[Install]
+`[Install]`
 
-WantedBy=multi-user.target
+`WantedBy=multi-user.target`
 
-Alias=sfc.service
+`Alias=sfc.service`
 
 
 Luego desde consola ejecutar los siguientes comandos para crear el user y darle permisos para acceder al USB:
