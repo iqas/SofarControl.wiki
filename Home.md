@@ -3,6 +3,7 @@
 ## ¿Que es sfc?
 sfc es un script escrito en python3 para el control de los inversores Sofar usando el modo pasivo de estos. Por lo tanto es necesario establecer el Sofar en modo pasivo antes de usar el script.
 Este script ha sido probado en una Raspberry Pi 4 con un adaptador USB-RS485 conectado al sofar ME3000
+Cuando lo hayamos instalado podemos realizar cambios en sofar.ini sin necesidad de reiniciar, el script recargara la config ante cualquier cambio automáticamente
 
 ## ¿Como usar el script?
 (Todo como root o con sudo)
