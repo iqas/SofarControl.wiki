@@ -30,7 +30,8 @@ Alias=sfc.service
 Luego desde consola ejecutar los siguientes comandos para crear el user y darle permisos para acceder al USB:
 
 useradd -rm sfc -G dialout
-# La siguiente línea solo si no tenemos creado /etc/sfc.ini
+
+La siguiente línea solo si no tenemos creado /etc/sfc.ini
 touch /etc/sfc.ini
 chown sfc /etc/sfc.ini
 cp sfc.service /etc/systemd/system/sfc.service
@@ -46,6 +47,25 @@ Para arrancarlo: systemctl start sfc
 Para ver el log: journalctl  -f -u sfc
 
 Ahora vamos a crear un cron para hacer que se reinicie diariamente (a veces se desconecta de mqtt)
+
+Como root ejecutamos crontab -e y añadiremos la siguiente línea:
+12 20 * * *  /usr/bin/systemctl restart sfc
+
+Con esto se reiniciará a las 8:20 PM todos los días
+
+La instalación se ha finalizado.
+
+## Configuración
+
+Para poder configurarlo lo más sencillo es ejecutarlo (inicializarlo para que nos cree un fichero en /etc/sfc.ini con la config inicial)
+
+Si editamos /ect/sfc.ini podremos configurar las siguientes opciones:
+
+
+
+
+
+
 
 
 
