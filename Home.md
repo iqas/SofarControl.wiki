@@ -17,16 +17,26 @@ Description=sfc is a script controller for sofar me3000
 After=network-online.target
 
 [Service]
+
 User=sfc
+
 ExecStart=/usr/bin/sfc.py -c /etc/sfc.ini
+
 ExecReload=/bin/kill -HUP /usr/bin/sfc.py
+
 KillMode=process
+
 Restart=always
+
 RestartSec=5s
 
+
 [Install]
+
 WantedBy=multi-user.target
+
 Alias=sfc.service
+
 
 Luego desde consola ejecutar los siguientes comandos para crear el user y darle permisos para acceder al USB:
 
