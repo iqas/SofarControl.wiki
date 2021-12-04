@@ -11,7 +11,7 @@ Lo siguiente es darle permisos para el usuario: chmod 755 /usr/bin/sfc.py
 
 Crear el fichero sfc.service con un editor de texto (joe, vim o el que mas os guste) con el siguiente contenido:
 
-'[Unit]
+`[Unit]
 Description=sfc is a script controller for sofar me3000
 After=network-online.target
 
@@ -26,7 +26,7 @@ RestartSec=5s
 [Install]
 WantedBy=multi-user.target
 Alias=sfc.service
-'
+`
 Luego desde consola ejecutar los siguientes comandos para crear el user y darle permisos para acceder al USB:
 
 useradd -rm sfc -G dialout
