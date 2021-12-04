@@ -66,11 +66,7 @@ Con esto se reiniciará a las 8:20 PM todos los días
 
 La instalación se ha finalizado.
 
-## Configuración
 
-Para poder configurarlo lo más sencillo es ejecutarlo (inicializarlo para que nos cree un fichero en /etc/sfc.ini con la config inicial)
-
-Si editamos /ect/sfc.ini podremos configurar las siguientes opciones:
 
 ## Modulos
 
@@ -78,83 +74,87 @@ Si no tenéis instalados los módulos requeridos deberéis instalarlos:
 pip3 install minimalmodbus paho-mqtt schedule systemd (ó apt install python3-systemd dependiendo del sistema)
 
 ## Configuración
-/etc/sfc.ini
 
-[main]
-feedpower = 6800 ;Máxima potencia de red disponible
-port = /dev/ttyUSB0 ; Puerto del adaptador USB-RS485
-modbus_slave = 1 ; Id del modbus esclavo
-log_error = DEBUG ; Modo de debug
-max_soc = 90 ; Soc máximo (no implementado)
-dynamic_charge = yes ; Carga dinamica, en modo charge se configurará para no consumir de red mas de este valor (Valor global)
+Para poder configurarlo lo más sencillo es ejecutarlo (inicializarlo para que nos cree un fichero en /etc/sfc.ini con la config inicial)
 
-[battery]
-minimal_voltage = 48 ; Min valor de tensión de batería, si baja pasa a standby
-max_voltage = 58 ; Max valor de tensión de batería, si sube para la carga
-
-[control1] ; Configuarción para un control temporal, podemos definir los que queramos control1 control2 control3 ...
-enable = yes ; Activado yes - no
-overconsumption = 1 ; Se pone en modo descarga si excedemos el valor de feedpower de consumo de red (no implementado)
-start_date = 01-01 ; Fecha de incio del control
-end_date = 12-31 ; Fecha fin del control (si está fuera de los valores no se ejecuta)
-start_hour = 00:59 ; Hora de inicio
-end_hour = 06:59 ; Hora de finalización
-weekday = 1,2,3,4,5,6,7 ; Día de la semana de 1 a 7, si el día no está incluido no se ejecuta
-mode = charge ; Modo de operación para este control (charge, discharge, auto)
-discharge = 1000 ; valor max de descarga en w
-charge = 1500 ; valos max de carga en w
-dinamic_charge = yes ; Carga dinamica, se autoregulará para cargar la batería al max y no superar el valor max. de red. (Valo solo para este control)
-
-[control2]
-enable = no
-....
-
-[control3]
-enable = no
-....
+Si editamos /ect/sfc.ini podremos configurar las siguientes opciones en /etc/sfc.ini
 
 
-[mqtt-broker] ; Datos del broker mqtt
-name = SofarControl ; Nombre con el que nos identificamos en el broker mqtt
-user = user ; Usuario del broker mqtt
-password = pass ; Clave del broker mqtt
-broker = 192.168.1.1 ; Dirección del broker mqtt
-port = 1883 ; Puerto del broker mqtt
+`[main]`
+`feedpower = 6800 ;Máxima potencia de red disponible`
+`port = /dev/ttyUSB0 ; Puerto del adaptador USB-RS485`
+`modbus_slave = 1 ; Id del modbus esclavo`
+`log_error = DEBUG ; Modo de debug`
+`max_soc = 90 ; Soc máximo (no implementado)`
+`dynamic_charge = yes ; Carga dinamica, en modo charge se configurará para no consumir de red mas de este valor (Valor global)`
 
-[mqtt-pub] ; Topics publicados en mqtt
-batcapacity = sofar/soc ; Capacidad de la bateria
-batvoltage = sofar/batvoltage ; Tensión de la batería
-batcurrent = sofar/batcurrent ; Intensidad
-battemperature = sofar/battemp ; Temperatura batería
-invertertemperature = sofar/invtemp ; Temperatura inversor
-solarpower = sofar/solpower ; Potencia solar
-feedpower = sofar/feedpower ;Potencia de red
-inverterstate = sofar/invstate ; Estado del inversor
-loadpower = sofar/loadpower ; Potencia de las cargas (Consumo)
-epspower = sofar/epspower ; Potencia en modo EPS
-epsvoltage = sofar/epsvoltage ; Tensión en modo EPS
-dayfv = sofar/dayfv ; Producción diaria
-dayload = sofar/dayload ; Consumo diario
-daybuyfeed = sofar/daybuyfeed ; Energía diaria de red
-daysellfeed = sofar/daysellfeed ; ENergía exportada a la red
-iopower = sofar/iopower ; Potencia actual de consumo/vertido
+`[battery]`
+`minimal_voltage = 48 ; Min valor de tensión de batería, si baja pasa a standby`
+`max_voltage = 58 ; Max valor de tensión de batería, si sube para la carga`
 
-[mqtt-get] ; Topic suscritos 
-mode = sofar/mode ; Cambiamos el modo de funcionamiento (charge, discharge, standby) por defecto a 1500w
-charge = sofar/charge ; Cambia a modo carga con el valor que le indiquemos
-discharge = sofar/discharge ; Cambia a modo descarga con el valor que le indiquemos
-dynamic_charge = /sofar/dymanic_charge ; Activa el modo de carga dinámica
+`[control1] ; Configuarción para un control temporal, podemos definir los que queramos control1 control2 control3 ...`
+`enable = yes ; Activado yes - no`
+`overconsumption = 1 ; Se pone en modo descarga si excedemos el valor de feedpower de consumo de red (no implementado)`
+`start_date = 01-01 ; Fecha de incio del control`
+`end_date = 12-31 ; Fecha fin del control (si está fuera de los valores no se ejecuta)`
+`start_hour = 00:59 ; Hora de inicio`
+`end_hour = 06:59 ; Hora de finalización`
+`weekday = 1,2,3,4,5,6,7 ; Día de la semana de 1 a 7, si el día no está incluido no se ejecuta`
+`mode = charge ; Modo de operación para este control (charge, discharge, auto)`
+`discharge = 1000 ; valor max de descarga en w`
+`charge = 1500 ; valos max de carga en w`
+`dinamic_charge = yes ; Carga dinamica, se autoregulará para cargar la batería al max y no superar el valor max. de red. (Valo solo para este control)`
 
-[mqtt-domoticz] ; Topics (Id para su uso con domoticz)
-batcapacity = 26
-batvoltage = 25
-batcurrent = 60
-battemperature = 60
-invertertemperature = 63
-solarpower = 64
-feedpower = 33
-inverterstate = 65
-loadpower = 97
-epspower = 34
-epsvoltage = 67
-iopower = 95
+`[control2]`
+`enable = no`
+`....`
+
+`[control3]`
+`enable = no`
+`....`
+
+
+`[mqtt-broker] ; Datos del broker mqtt`
+`name = SofarControl ; Nombre con el que nos identificamos en el broker mqtt`
+`user = user ; Usuario del broker mqtt`
+`password = pass ; Clave del broker mqtt`
+`broker = 192.168.1.1 ; Dirección del broker mqtt`
+`port = 1883 ; Puerto del broker mqtt`
+
+`[mqtt-pub] ; Topics publicados en mqtt`
+`batcapacity = sofar/soc ; Capacidad de la bateria`
+`batvoltage = sofar/batvoltage ; Tensión de la batería`
+`batcurrent = sofar/batcurrent ; Intensidad`
+`battemperature = sofar/battemp ; Temperatura batería`
+`invertertemperature = sofar/invtemp ; Temperatura inversor`
+`solarpower = sofar/solpower ; Potencia solar`
+`feedpower = sofar/feedpower ;Potencia de red`
+`inverterstate = sofar/invstate ; Estado del inversor`
+`loadpower = sofar/loadpower ; Potencia de las cargas (Consumo)`
+`epspower = sofar/epspower ; Potencia en modo EPS`
+`epsvoltage = sofar/epsvoltage ; Tensión en modo EPS`
+`dayfv = sofar/dayfv ; Producción diaria`
+`dayload = sofar/dayload ; Consumo diario`
+`daybuyfeed = sofar/daybuyfeed ; Energía diaria de red`
+`daysellfeed = sofar/daysellfeed ; ENergía exportada a la red`
+`iopower = sofar/iopower ; Potencia actual de consumo/vertido`
+
+`[mqtt-get] ; Topic suscritos `
+`mode = sofar/mode ; Cambiamos el modo de funcionamiento (charge, discharge, standby) por defecto a 1500w`
+`charge = sofar/charge ; Cambia a modo carga con el valor que le indiquemos`
+`discharge = sofar/discharge ; Cambia a modo descarga con el valor que le indiquemos`
+`dynamic_charge = /sofar/dymanic_charge ; Activa el modo de carga dinámica`
+
+`[mqtt-domoticz] ; Topics (Id para su uso con domoticz)`
+`batcapacity = 26`
+`batvoltage = 25`
+`batcurrent = 60`
+`battemperature = 60`
+`invertertemperature = 63`
+`solarpower = 64`
+`feedpower = 33`
+`inverterstate = 65`
+`loadpower = 97`
+`epspower = 34`
+`epsvoltage = 67`
+`iopower = 95`
