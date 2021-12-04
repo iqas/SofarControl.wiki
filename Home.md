@@ -11,7 +11,8 @@ Lo siguiente es darle permisos para el usuario: chmod 755 /usr/bin/sfc.py
 
 Crear el fichero sfc.service con un editor de texto (joe, vim o el que mas os guste) con el siguiente contenido:
 
-[Unit]/n
+[Unit]
+
 Description=sfc is a script controller for sofar me3000
 After=network-online.target
 
