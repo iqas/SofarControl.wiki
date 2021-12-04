@@ -80,8 +80,8 @@ Para poder configurarlo lo más sencillo es ejecutarlo (inicializarlo para que n
 Si editamos /ect/sfc.ini podremos configurar las siguientes opciones en /etc/sfc.ini
 
 
-`[main]`
-`feedpower = 6800 ;Máxima potencia de red disponible`
+`[main]
+feedpower = 6800 ;Máxima potencia de red disponible`
 `port = /dev/ttyUSB0 ; Puerto del adaptador USB-RS485`
 `modbus_slave = 1 ; Id del modbus esclavo`
 `log_error = DEBUG ; Modo de debug`
