@@ -1,4 +1,4 @@
-# **** Manual de sfc (SofarControl)****
+# **** sfc (SofarControl)****
 
 ## ¿Que es sfc?
 sfc es un script escrito en python3 para el control de los inversores Sofar usando el modo pasivo de estos. Por lo tanto es necesario establecer el Sofar en modo pasivo antes de usar el script.
