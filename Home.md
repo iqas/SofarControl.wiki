@@ -154,7 +154,7 @@ este control)`
 `port = 1883 ; Puerto del broker mqtt`
 
 
-`[mqtt-pub] ; Topics publicados en mqtt`
+`[mqtt-pub] ; Topics publicados en mqtt por el script`
 
 `batcapacity = sofar/soc ; Capacidad de la bateria`
 
@@ -189,7 +189,7 @@ este control)`
 `iopower = sofar/iopower ; Potencia actual de consumo/vertido`
 
 
-`[mqtt-get] ; Topic suscritos `
+`[mqtt-get] ; Topic suscritos para cambiar las opciones del inversor desde mqtt`
 
 `mode = sofar/mode ; Cambiamos el modo de funcionamiento (charge, discharge, standby) por defecto a 1500w`
 
