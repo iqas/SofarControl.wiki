@@ -203,7 +203,7 @@ este control)`
 `dynamic_charge = /sofar/dymanic_charge ; Activa el modo de carga dinámica`
 
 `truefeedpower = has/feedpower` ; Si este topic existe se usará este valor en vez de FeedPower del Sofar para la carga dinámica
-(Esto nos sirve si por ejemplo tenemos cargas fuera del sensor del sofar para que la carga dinámica no supere el valor máximo, necesitamos que algún sistema publique el valos por mqtt)
+(Esto nos sirve si por ejemplo tenemos cargas fuera del sensor del sofar para que la carga dinámica no supere el valor máximo de red, necesitamos que algún sistema publique el valor actual en vatios por mqtt)
 
 
 `[mqtt-domoticz] ; Topics (Id para su uso con domoticz)`
