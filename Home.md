@@ -45,13 +45,21 @@ Luego desde consola ejecutar los siguientes comandos para crear el user y darle 
 useradd -rm sfc -G dialout
 
 La siguiente línea solo si no tenemos creado /etc/sfc.ini
+
 touch /etc/sfc.ini
+
 chown sfc /etc/sfc.ini
+
 cp sfc.service /etc/systemd/system/sfc.service
+
 cp sfc.py /usr/bin/sfc.py
+
 chmod 777 /usr/bin/sfc.py
+
 systemctl enable sfc
+
 systemctl start sfc
+
 
 Con esto queda instalado y funcionando:
 Para ver el estado: systemctl status sfc
