@@ -104,8 +104,6 @@ Si editamos /ect/sfc.ini podremos configurar las siguientes opciones en /etc/sfc
 
 `dynamic_charge = yes ; Carga dinamica, en modo charge se configurará para no consumir de red mas de este valor (Valor global)`
 
-`peak_shaving = False` ; Suplementa la potencia de red cuando se supera el valor (en vatios) de Feedpower ó Truefeedpower  (Modos standby /charge)
-
 
 `[battery]`
 
