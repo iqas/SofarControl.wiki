@@ -209,6 +209,8 @@ este control)`
 
 `iopower = sofar/iopower ; Potencia actual de consumo/vertido`
 
+`info = sofar/info ; Estados informados por el inversor, como batería llena,...`
+
 
 `[mqtt-get] ; Topic suscritos para cambiar las opciones del inversor desde mqtt`
 
@@ -249,3 +251,5 @@ este control)`
 `epsvoltage = 67`
 
 `iopower = 95`
+
+`info = 91`
