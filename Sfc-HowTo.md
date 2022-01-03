@@ -183,6 +183,8 @@ este control)`
 
 `batcurrent = sofar/batcurrent ; Intensidad`
 
+`batpower = sofar/batpower ; Potencia instantánea de la batería`
+
 `battemperature = sofar/battemp ; Temperatura batería`
 
 `invertertemperature = sofar/invtemp ; Temperatura inversor`
